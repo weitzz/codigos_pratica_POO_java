@@ -1,0 +1,25 @@
+name: Testes API tarefas
+on:
+  push:
+    paths:
+      - 'pratica2-spring-mvc-tarefas/**'
+      - '.github/workflows/tarefas-mvc.yml'
+  pull_request:
+    paths:
+      - 'pratica2-spring-mvc-tarefas/**'
+      - '.github/workflows/tarefas-mvc.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pratica2-spring-mvc-tarefas
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: pratica2-spring-mvc-tarefas/pom.xml
+      - run: mvn --batch-mode test
