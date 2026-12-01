@@ -1,12 +1,14 @@
-name: Testes API tarefas
+name: API de tarefas e contratos OpenAPI
 on:
   push:
     paths:
       - 'pratica2-spring-mvc-tarefas/**'
+      - 'openapi/**'
       - '.github/workflows/tarefas-mvc.yml'
   pull_request:
     paths:
       - 'pratica2-spring-mvc-tarefas/**'
+      - 'openapi/**'
       - '.github/workflows/tarefas-mvc.yml'
 jobs:
   test:
@@ -23,3 +25,13 @@ jobs:
           cache: maven
           cache-dependency-path: pratica2-spring-mvc-tarefas/pom.xml
       - run: mvn --batch-mode test
+  openapi-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate OpenAPI contracts
+        run: npx --yes @redocly/cli@2.84.0 lint openapi/tarefas.yaml openapi/template.yaml
+

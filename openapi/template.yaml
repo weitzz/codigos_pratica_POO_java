@@ -1,0 +1,246 @@
+openapi: 3.1.0
+info:
+  title: '[SUBSTITUIR] Nome da API'
+  summary: '[SUBSTITUIR] Uma frase que descreve o serviço.'
+  description: |
+    [SUBSTITUIR] Explique o propósito, público, regras importantes e limites da API.
+  version: 1.0.0 # versão do contrato; use SemVer conforme a política do projeto
+  contact:
+    name: '[SUBSTITUIR] Equipe responsável'
+    url: https://example.org/suporte
+  license:
+    name: '[SUBSTITUIR] Nome da licença ou política de uso'
+servers:
+  - url: https://api.example.org/v1
+    description: Produção — substituir pelo endereço público real.
+  - url: https://staging-api.example.org/v1
+    description: Testes — restringir acesso conforme a política da organização.
+  - url: http://localhost:8080
+    description: Desenvolvimento local.
+tags:
+  - name: Recursos
+    description: '[SUBSTITUIR] Agrupamento funcional dos endpoints.'
+paths:
+  /recursos:
+    get:
+      tags: [Recursos]
+      operationId: listarRecursos
+      summary: Listar recursos
+      description: '[SUBSTITUIR] Informar filtros, paginação e ordenação suportados.'
+      parameters:
+        - $ref: '#/components/parameters/limite'
+        - $ref: '#/components/parameters/pagina'
+      responses:
+        '200':
+          description: Consulta realizada.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Recurso'
+              example:
+                - id: '8bca6c7a-1f52-40d5-a3c8-0f458dc46783'
+                  nome: Exemplo
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '429':
+          $ref: '#/components/responses/LimiteExcedido'
+    post:
+      tags: [Recursos]
+      operationId: criarRecurso
+      summary: Criar recurso
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NovoRecurso'
+            example:
+              nome: Exemplo
+      responses:
+        '201':
+          description: Recurso criado.
+          headers:
+            Location:
+              description: URI do recurso criado.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recurso'
+        '400':
+          $ref: '#/components/responses/RequisicaoInvalida'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+  /recursos/{recursoId}:
+    parameters:
+      - $ref: '#/components/parameters/recursoId'
+    get:
+      tags: [Recursos]
+      operationId: obterRecurso
+      summary: Consultar recurso
+      responses:
+        '200':
+          description: Recurso localizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recurso'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+    put:
+      tags: [Recursos]
+      operationId: atualizarRecurso
+      summary: Atualizar recurso
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NovoRecurso'
+      responses:
+        '200':
+          description: Recurso atualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recurso'
+        '400':
+          $ref: '#/components/responses/RequisicaoInvalida'
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+    delete:
+      tags: [Recursos]
+      operationId: excluirRecurso
+      summary: Excluir recurso
+      responses:
+        '204':
+          description: Recurso excluído sem corpo de resposta.
+        '401':
+          $ref: '#/components/responses/NaoAutorizado'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: '[SUBSTITUIR] Documentar emissor, público, escopos e renovação; nunca inserir tokens reais.'
+  parameters:
+    recursoId:
+      name: recursoId
+      in: path
+      required: true
+      description: Identificador do recurso.
+      schema:
+        type: string
+        format: uuid
+    limite:
+      name: limite
+      in: query
+      description: Número máximo de itens retornados.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    pagina:
+      name: pagina
+      in: query
+      description: Página baseada em zero.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+  schemas:
+    NovoRecurso:
+      type: object
+      required: [nome]
+      properties:
+        nome:
+          type: string
+          minLength: 1
+          maxLength: 120
+          example: Exemplo
+      additionalProperties: false
+    Recurso:
+      type: object
+      required: [id, nome]
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+          example: 8bca6c7a-1f52-40d5-a3c8-0f458dc46783
+        nome:
+          type: string
+          maxLength: 120
+          example: Exemplo
+      additionalProperties: false
+    Problema:
+      type: object
+      description: Formato baseado em RFC 9457; ajuste à política real de erros.
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+      additionalProperties: true
+  responses:
+    RequisicaoInvalida:
+      description: Corpo ou parâmetros inválidos.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problema'
+    NaoAutorizado:
+      description: Credencial ausente, inválida ou expirada.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problema'
+    NaoEncontrado:
+      description: Recurso não encontrado.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problema'
+    LimiteExcedido:
+      description: Limite de requisições excedido; considere o cabeçalho Retry-After.
+      headers:
+        Retry-After:
+          description: Segundos até poder tentar novamente.
+          schema:
+            type: integer
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problema'
+    ErroServidor:
+      description: Falha inesperada no servidor.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problema'
+security:
+  - bearerAuth: []
+externalDocs:
+  description: '[SUBSTITUIR] Guia funcional, política de autenticação ou portal do projeto.'
+  url: https://example.org/documentacao
+

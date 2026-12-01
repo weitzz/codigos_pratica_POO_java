@@ -17,6 +17,10 @@ mvn spring-boot:run
 
 A aplicação usa H2 em memória e inicia em `http://localhost:8080`.
 
+## Documentação OpenAPI
+
+Com a aplicação em execução, acesse `http://localhost:8080/swagger-ui.html` para explorar e experimentar os endpoints. O contrato gerado automaticamente está disponível em `http://localhost:8080/v3/api-docs` (JSON) e `http://localhost:8080/v3/api-docs.yaml` (YAML). O projeto usa Springdoc OpenAPI, que lê os endpoints Spring MVC, anotações e validações. Uma cópia pública revisada do contrato e um template reutilizável ficam na pasta `openapi/` do repositório.
+
 ## Endpoints
 
 | Método | Caminho | Ação | Resposta principal |
@@ -52,4 +56,6 @@ mvn test
 - `service`: lógica de criação, consulta, atualização e exclusão.
 - `web`: endpoints REST, validação do pedido e tratamento de erros.
 - `src/test`: testes unitários e de integração.
+
+O contrato e o template OpenAPI também estão em [`openapi/`](../openapi/README.md), com uma visualização pública ReDoc ligada no README daquela pasta.
 

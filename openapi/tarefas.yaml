@@ -1,0 +1,171 @@
+openapi: 3.1.0
+info:
+  title: API de Tarefas
+  version: 1.0.0
+  description: API REST para criação, consulta, atualização e exclusão de tarefas.
+  contact:
+    name: Projeto acadêmico
+    url: https://github.com/weitzz/codigos_pratica_POO_java
+servers:
+  - url: http://localhost:8080
+    description: Ambiente local de desenvolvimento
+tags:
+  - name: Tarefas
+    description: Operações de cadastro e manutenção de tarefas
+paths:
+  /tarefas:
+    post:
+      tags: [Tarefas]
+      operationId: criarTarefa
+      summary: Criar tarefa
+      description: Cadastra uma tarefa. Se o status não for informado, será PENDENTE.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TarefaRequest'
+            example:
+              descricao: Estudar OpenAPI
+              status: PENDENTE
+      responses:
+        '201':
+          description: Tarefa criada.
+          headers:
+            Location:
+              description: URI da tarefa criada.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tarefa'
+        '400':
+          $ref: '#/components/responses/ErroValidacao'
+    get:
+      tags: [Tarefas]
+      operationId: listarTarefas
+      summary: Listar tarefas
+      responses:
+        '200':
+          description: Lista de tarefas cadastradas; pode ser vazia.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tarefa'
+  /tarefas/{id}:
+    parameters:
+      - $ref: '#/components/parameters/TarefaId'
+    put:
+      tags: [Tarefas]
+      operationId: atualizarTarefa
+      summary: Atualizar tarefa
+      description: Substitui a descrição e o status; status omitido assume PENDENTE.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TarefaRequest'
+            example:
+              descricao: Revisar contrato OpenAPI
+              status: CONCLUIDA
+      responses:
+        '200':
+          description: Tarefa atualizada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tarefa'
+        '400':
+          $ref: '#/components/responses/ErroValidacao'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+    delete:
+      tags: [Tarefas]
+      operationId: excluirTarefa
+      summary: Excluir tarefa
+      responses:
+        '204':
+          description: Tarefa excluída; sem corpo na resposta.
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+components:
+  parameters:
+    TarefaId:
+      name: id
+      in: path
+      required: true
+      description: Identificador numérico da tarefa.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+      example: 1
+  schemas:
+    TarefaRequest:
+      type: object
+      required: [descricao]
+      properties:
+        descricao:
+          type: string
+          minLength: 1
+          maxLength: 240
+          description: Descrição não vazia de até 240 caracteres.
+          example: Estudar OpenAPI
+        status:
+          $ref: '#/components/schemas/StatusTarefa'
+      additionalProperties: false
+    Tarefa:
+      type: object
+      required: [id, descricao, status]
+      properties:
+        id:
+          type: integer
+          format: int64
+          readOnly: true
+          example: 1
+        descricao:
+          type: string
+          maxLength: 240
+          example: Estudar OpenAPI
+        status:
+          $ref: '#/components/schemas/StatusTarefa'
+      additionalProperties: false
+    StatusTarefa:
+      type: string
+      enum: [PENDENTE, CONCLUIDA]
+      description: Estado atual da tarefa.
+      example: PENDENTE
+    Erro:
+      type: object
+      required: [erro]
+      properties:
+        erro:
+          type: string
+          example: Tarefa não encontrada: 99
+      additionalProperties: false
+  responses:
+    ErroValidacao:
+      description: Dados de entrada inválidos.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+          example:
+            erro: A descrição é obrigatória
+    NaoEncontrado:
+      description: Não existe tarefa com o identificador informado.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+          example:
+            erro: Tarefa não encontrada: 99
+externalDocs:
+  description: Repositório do projeto e instruções de execução
+  url: https://github.com/weitzz/codigos_pratica_POO_java/tree/main/pratica2-spring-mvc-tarefas
+
