@@ -6,7 +6,7 @@
 ## Visualizar a documentação publicada
 
 - [Contrato OpenAPI YAML no GitHub](https://github.com/weitzz/codigos_pratica_POO_java/blob/main/openapi/tarefas.yaml)
-- [Visualizar no ReDoc](https://redocly.github.io/redoc/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fweitzz%2Fcodigos_pratica_POO_java%2Fmain%2Fopenapi%2Ftarefas.yaml)
+- [Visualizar no ReDoc](https://redocly.github.io/redoc/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fweitzz%2Fcodigos_pratica_POO_java%2F90ce2244c7370b79708ab0beb69b3039831c8273%2Fopenapi%2Ftarefas.yaml)
 
 O ReDoc hospedado renderiza o arquivo YAML público do repositório. Para explorar chamadas interativas contra um servidor, execute a API localmente e use Swagger UI em `/swagger-ui.html`. O contrato produzido pela aplicação fica disponível em `/v3/api-docs` e `/v3/api-docs.yaml`.
 
