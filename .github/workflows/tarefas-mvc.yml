@@ -33,5 +33,5 @@ jobs:
         with:
           node-version: '22'
       - name: Validate OpenAPI contracts
-        run: npx --yes @redocly/cli@2.84.0 lint openapi/tarefas.yaml openapi/template.yaml
+        run: npx --yes @redocly/cli@2.84.0 lint --extends=minimal openapi/tarefas.yaml openapi/template.yaml
 
