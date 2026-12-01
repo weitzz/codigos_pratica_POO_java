@@ -146,7 +146,7 @@ components:
       properties:
         erro:
           type: string
-          example: Tarefa não encontrada: 99
+          example: 'Tarefa não encontrada: 99'
       additionalProperties: false
   responses:
     ErroValidacao:
@@ -164,7 +164,7 @@ components:
           schema:
             $ref: '#/components/schemas/Erro'
           example:
-            erro: Tarefa não encontrada: 99
+            erro: 'Tarefa não encontrada: 99'
 externalDocs:
   description: Repositório do projeto e instruções de execução
   url: https://github.com/weitzz/codigos_pratica_POO_java/tree/main/pratica2-spring-mvc-tarefas
